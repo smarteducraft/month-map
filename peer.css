@@ -1,0 +1,27 @@
+/* 동료평가(peer.html) 전용 — style.css 다음에 불러옴 */
+.intro-card h2 { color: var(--primary-dark); line-height: 1.35; margin-bottom: 12px; }
+.rules { list-style: none; padding: 0; margin: 0; }
+.rules li { padding: 8px 0; border-bottom: 1px dashed #e1e8ee; }
+.rules li:last-child { border-bottom: none; }
+.eg { color: var(--muted); font-size: 15px; }
+
+.btn.add { background: var(--cl); color: var(--c); border: 3px dashed var(--c); box-shadow: none; }
+.none-btn { margin-top: 10px; font-size: 17px; }
+.none-btn.on { background: #ddf3e5; color: #23774a; }
+
+.roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; }
+.kid {
+  border: 2px solid #d5e2ec; background: #fff; border-radius: 14px; padding: 8px 4px; cursor: pointer;
+  font-family: 'Jua', sans-serif; font-size: 16px; color: var(--ink); line-height: 1.25;
+}
+.kid small { display: block; color: var(--muted); font-size: 13px; }
+.kid:hover:not(:disabled) { border-color: var(--c); background: var(--cl); }
+.kid:disabled { opacity: .35; cursor: not-allowed; text-decoration: line-through; }
+.picked { font-family: 'Jua', sans-serif; font-size: 20px; color: var(--c); margin: 4px 0 10px; }
+.picked button { margin-left: 8px; }
+
+.pick { background: #fff; border-radius: 16px; padding: 12px 14px; margin-top: 10px; border-left: 6px solid var(--c); }
+.pick .log-h { font-size: 18px; }
+.pick p { margin: 4px 0 0; white-space: pre-wrap; font-size: 15px; color: var(--muted); }
+.pick .acts { display: flex; gap: 4px; }
+.empty-note { color: var(--muted); text-align: center; margin: 6px 0 0; font-size: 15px; }

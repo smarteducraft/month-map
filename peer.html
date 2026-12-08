@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>친구 발견 지도</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="peer.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <span class="brand">🔭 친구 발견 지도</span>
+    <span class="who" id="who"></span>
+  </header>
+
+  <!-- 로그인 -->
+  <section id="login" class="screen">
+    <div class="hero">
+      <div class="mascot big" data-mascot></div>
+      <h1>친구 발견 지도</h1>
+      <p class="sub" id="loginSub">6개의 섬에서 친구의 멋진 모습을 찾아 추천해요.</p>
+    </div>
+    <form id="loginForm" class="card">
+      <label for="num">번호</label>
+      <input type="number" id="num" min="1" max="40" inputmode="numeric" placeholder="3">
+      <label for="code">개인코드</label>
+      <input type="password" id="code" inputmode="numeric" autocomplete="off" placeholder="선생님이 알려 준 4자리 숫자">
+      <button type="submit" class="btn primary full">🔭 발견하러 가기</button>
+      <p class="err" id="loginMsg"></p>
+    </form>
+  </section>
+
+  <!-- 처음 안내 -->
+  <section id="intro" class="screen hidden">
+    <div class="talk">
+      <div class="mascot" data-mascot></div>
+      <p class="bubble">시작하기 전에 꼭 기억해 줘!</p>
+    </div>
+    <div class="card intro-card">
+      <h2>친한 친구 말고,<br>내가 본 장면을 써요 👀</h2>
+      <ul class="rules">
+        <li>✅ <b>언제</b> · <b>무엇을</b> 했는지 내가 직접 본 장면을 써요.<br><span class="eg">예: 점심시간에 혼자 우유 상자를 정리하는 걸 봤어요.</span></li>
+        <li>❌ "착해서", "친해서", "그냥"은 추천 이유가 될 수 없어요.</li>
+        <li>🙌 여러 친구를 추천해도 되고, 반 친구 모두를 추천해도 돼요.</li>
+        <li>🔒 누가 누구를 추천했는지는 선생님만 봐요.</li>
+        <li>🤷 본 장면이 없으면 "이 섬에서는 못 봤어요"를 눌러요.</li>
+      </ul>
+    </div>
+    <button type="button" class="btn primary full" id="introBtn">알겠어요! 지도로 가기</button>
+  </section>
+
+  <!-- 지도 -->
+  <section id="map" class="screen hidden">
+    <div class="talk">
+      <div class="mascot" data-mascot></div>
+      <p class="bubble" id="mapTalk"></p>
+    </div>
+    <div class="sea" id="sea">
+      <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline id="routeLine" fill="none" />
+      </svg>
+    </div>
+    <button type="button" class="btn port full" id="portBtn">⚓ 항구에서 확인하기</button>
+    <p class="err center" id="mapMsg"></p>
+  </section>
+
+  <!-- 섬 -->
+  <section id="area" class="screen hidden">
+    <div class="stones" id="stones"></div>
+    <div class="talk">
+      <div class="mascot" data-mascot></div>
+      <p class="bubble" id="areaTalk"></p>
+    </div>
+    <div class="island-title"><span id="areaEmoji"></span><div><h2 id="areaIsland"></h2><p id="areaDesc"></p></div></div>
+
+    <div id="pickList"></div>
+
+    <!-- 친구 고르기 + 근거 쓰기 -->
+    <div class="card section hidden" id="editor">
+      <h3 id="editorTitle">👆 누구를 봤나요?</h3>
+      <div class="roster" id="roster"></div>
+      <div id="writeBox" class="hidden">
+        <p class="picked" id="pickedName"></p>
+        <div class="chips" id="starters"></div>
+        <div class="ta-wrap">
+          <textarea id="evidence" class="short" placeholder="언제, 무엇을 하는 걸 봤는지 써 주세요."></textarea>
+          <button type="button" class="mic" data-for="evidence" aria-label="말로 쓰기">🎤</button>
+        </div>
+        <div class="hints" id="hints"></div>
+        <p class="tip" id="hintTip"></p>
+      </div>
+      <p class="warn" id="editorMsg"></p>
+      <div class="row">
+        <button type="button" class="btn soft" id="cancelBtn">취소</button>
+        <button type="button" class="btn primary grow" id="addBtn">추천 넣기</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn add full" id="newBtn">＋ 친구 추천하기</button>
+    <button type="button" class="btn soft full none-btn" id="noneBtn">🤷 이 섬에서는 못 봤어요</button>
+
+    <p class="warn" id="areaMsg"></p>
+    <div class="row">
+      <button type="button" class="btn soft" id="toMapBtn">🗺️ 지도</button>
+      <button type="button" class="btn primary grow" id="nextBtn">다음 섬으로 →</button>
+    </div>
+  </section>
+
+  <!-- 항구(확인) -->
+  <section id="review" class="screen hidden">
+    <div class="talk">
+      <div class="mascot" data-mascot></div>
+      <p class="bubble">모든 섬을 둘러봤어! 추천 일지를 한 번 더 읽어 보고 제출하자.</p>
+    </div>
+    <div id="reviewList"></div>
+    <p class="err" id="reviewMsg"></p>
+    <div class="row">
+      <button type="button" class="btn soft" id="reviewMapBtn">🗺️ 지도</button>
+      <button type="button" class="btn primary grow" id="submitBtn">📮 추천 일지 제출하기</button>
+    </div>
+  </section>
+
+  <!-- 완료 -->
+  <section id="done" class="screen hidden center">
+    <div class="mascot big" data-mascot></div>
+    <h1 id="doneTitle">발견 완료!</h1>
+    <p class="sub" id="doneText"></p>
+    <p class="sub">마감 전에는 다시 들어와서 고쳐 낼 수 있어요.</p>
+    <button type="button" class="btn soft full" data-logout>처음으로</button>
+  </section>
+
+  <!-- 안내 -->
+  <section id="info" class="screen hidden center">
+    <div class="mascot big" data-mascot></div>
+    <h2 id="infoTitle"></h2>
+    <p class="sub" id="infoText"></p>
+    <button type="button" class="btn soft full" data-logout>처음으로</button>
+  </section>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+<div class="busy hidden" id="busy"><div class="mascot spin" data-mascot></div><p id="busyText">잠시만 기다려 줘...</p></div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="config.js"></script>
+<script src="peer.js"></script>
+</body>
+</html>
